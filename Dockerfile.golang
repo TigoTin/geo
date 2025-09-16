@@ -1,0 +1,17 @@
+# 使用轻量级的alpine镜像作为运行时镜像
+FROM alpine:latest
+
+# 设置工作目录
+WORKDIR /root/
+
+# 从builder阶段复制编译好的二进制文件
+COPY geo-app .
+
+# 复制GeoJSON数据文件
+COPY *.geojson ./
+
+# 暴露端口
+EXPOSE 8890
+
+# 运行应用
+CMD ["./geo-app"]

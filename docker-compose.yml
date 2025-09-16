@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  geo-app:
+    image: registry.jnynj.com/drone/geo-go:v1
+    container_name: geo-app
+    restart: always
+    ports:
+      - "8890:8890"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.5'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8890/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    environment:
+      - GIN_MODE=release
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "3"
